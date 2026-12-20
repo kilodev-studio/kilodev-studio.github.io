@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kilodev</title>
+<meta name="description" content="Aus meiner Werkstatt: Software, die ich baue. Allen voran Compago Creator, die Desktop-App für Content Creator.">
+<meta name="theme-color" content="#111112">
+<meta property="og:type" content="website">
+<meta property="og:title" content="kilodev">
+<meta property="og:description" content="Aus meiner Werkstatt: Software, die ich baue.">
+<meta property="og:url" content="https://kilodev-studio.github.io/">
+<meta property="og:image" content="https://kilodev-studio.github.io/assets/home.webp">
+<link rel="canonical" href="https://kilodev-studio.github.io/">
+<link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Geist"; src: url("assets/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("assets/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url("assets/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  --bg: #111112; --panel: #18181A; --raised: #212123; --line: #2A2A2D; --line-hi: #3A3A3E;
+  --text: #EDEDED; --muted: #A1A1A6; --dim: #8E8E94;
+  --sage: #D5E3BE; --tally: #FF453A;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100svh;
+  font: 400 15px/1.55 "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(213,227,190,.06), transparent 70%),
+    radial-gradient(rgba(142,142,148,.14) 1px, transparent 1.2px) 0 0 / 18px 18px,
+    var(--bg);
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 18px; }
+
+.wrap {
+  max-width: 480px; margin: 0 auto;
+  padding: max(56px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+}
+
+/* ── Kopf ───────────────────────────────── */
+header { text-align: center; }
+.avatar { display: block; width: 88px; height: 88px; margin: 0 auto 22px; border-radius: 50%; box-shadow: 0 0 0 6px rgba(213,227,190,.04); }
+h1 {
+  margin: 0; font: 500 26px/1.1 "Unbounded", "Geist", sans-serif; letter-spacing: -.02em;
+}
+.tagline { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+.now {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+  padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 999px;
+  font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: var(--dim); letter-spacing: 0;
+}
+.now i { width: 6px; height: 6px; border-radius: 50%; background: var(--tally); animation: tally 2.4s var(--ease) infinite; }
+.now b { font-weight: 400; color: var(--text); }
+@keyframes tally { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ── Takt: Projekte auf einer Zeitspur ─────────── */
+.label {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 44px 0 12px; font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: var(--dim);
+}
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.card {
+  position: relative; display: grid; grid-template-columns: 44px 1fr 16px; gap: 14px; align-items: start;
+  padding: 16px 16px 16px 14px; border-radius: 18px;
+  background: var(--panel); border: 1px solid var(--line);
+  transition: border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease);
+}
+.card:hover { border-color: var(--line-hi); background: #1B1B1D; }
+.card:active { transform: scale(.985); }
+
+.icon {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+  background: var(--raised); border: 1px solid var(--line); color: var(--muted);
+}
+.icon svg { width: 20px; height: 20px; }
+.icon.brand img { width: 18px; height: auto; transform: translateX(1px); }
+
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.title { font-weight: 600; font-size: 16px; letter-spacing: -.005em; }
+.tag {
+  font: 400 11px/1 "Geist Mono", ui-monospace, monospace; color: var(--dim);
+  padding: 4px 7px; border-radius: 6px; background: var(--raised); border: 1px solid var(--line);
+}
+.desc { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.arrow { margin-top: 3px; color: var(--dim); transition: transform .25s var(--ease), color .25s var(--ease); }
+.card:hover .arrow { color: var(--text); transform: translate(2px, -2px); }
+
+/* Hauptprojekt: mit Blick ins Programm */
+.card.lead { grid-template-columns: 44px 1fr 16px; padding-bottom: 0; overflow: hidden; }
+.card.lead .shot {
+  grid-column: 1 / -1; margin: 6px -16px 0 -14px; height: 150px; overflow: hidden;
+  border-top: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+          mask-image: linear-gradient(#000 55%, transparent);
+}
+.card.lead .shot img {
+  display: block; width: 118%; margin: 14px 0 0 14px; border-radius: 10px 0 0 0;
+  border: 1px solid var(--line-hi); opacity: .9;
+  transition: transform .6s var(--ease), opacity .25s var(--ease);
+}
+.card.lead:hover .shot img { transform: translateY(-6px); opacity: 1; }
+.card.lead .title { font-size: 17px; }
+.dl { color: var(--sage); }
+
+/* Kompakte Zeilen für Profile */
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.row .h { margin-left: auto; font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: var(--dim); }
+.row {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-size: 14px;
+  transition: border-color .25s var(--ease), color .25s var(--ease);
+}
+.row svg { width: 16px; height: 16px; flex: none; }
+.row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row:hover { border-color: var(--line-hi); color: var(--text); }
+
+footer {
+  margin-top: 48px; text-align: center; font: 400 12px/1.6 "Geist Mono", ui-monospace, monospace; color: var(--dim);
+}
+footer a { text-decoration: underline; text-decoration-color: var(--line-hi); text-underline-offset: 3px; }
+footer a:hover { color: var(--text); }
+
+/* Auftritt: einmal, ruhig, von oben nach unten */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; transform: translateY(8px); animation: rise .6s var(--ease) forwards; }
+  .rise:nth-child(2) { animation-delay: .06s; } .rise:nth-child(3) { animation-delay: .12s; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .12s; } .d3 { animation-delay: .19s; } .d4 { animation-delay: .26s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .now i { animation: none; } }
+
+@media (min-width: 640px) {
+  .wrap { padding-top: 88px; }
+  h1 { font-size: 30px; }
+  .card.lead .shot { height: 190px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rise">
+    <img class="avatar" src="assets/avatar.svg" alt="" width="88" height="88">
+    <h1>kilodev</h1>
+    <p class="tagline">Aus meiner Werkstatt. Software, die ich selbst nutze.</p>
+    <div class="now"><i></i>gerade dran · <b id="ver">Compago Creator 0.69</b></div>
+  </header>
+
+  <main>
+    <div class="label rise d1"><span>Projekte</span><span>01</span></div>
+    <ol>
+      <li class="rise d1">
+        <a class="card lead" href="https://kilodev-studio.github.io/Compago-Creator/">
+          <span class="icon brand"><img src="assets/logo.svg" alt=""></span>
+          <span>
+            <span class="head"><span class="title">Compago Creator</span><span class="tag">Windows · Linux</span></span>
+            <p class="desc">Die Desktop-App für Content Creator: Ideen, Beiträge, Projekte und deine Zahlen an einem Ort. Kostenlos, deine Daten bleiben auf deinem PC. <span class="dl">Herunterladen</span></p>
+          </span>
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+          <span class="shot" aria-hidden="true"><img src="assets/home.webp" alt="" loading="lazy"></span>
+        </a>
+      </li>
+      <li class="rise d2">
+        <a class="card" href="https://github.com/kilodev-studio/Compago-Creator">
+          <span class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg></span>
+          <span>
+            <span class="head"><span class="title">Quellcode</span><span class="tag">Open Source</span></span>
+            <p class="desc">Compago Creator auf GitHub. Hier liegt jede Zeile, jede Version und alles, was sich geändert hat.</p>
+          </span>
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+      </li>
+    </ol>
+
+    <div class="label rise d3"><span>Woanders</span></div>
+    <div class="rows rise d3">
+      <a class="row" href="https://github.com/kilodev-studio">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span>GitHub</span><span class="h">kilodev-studio</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="rise d4">
+    <a href="https://github.com/kilodev-studio">github.com/kilodev-studio</a><br>
+    gebaut mit Claude · 2026
+  </footer>
+</div>
+<!-- Version kommt live aus dem neuesten GitHub-Release, ohne Pflege. -->
+<script>
+fetch("https://api.github.com/repos/kilodev-studio/Compago-Creator/releases/latest")
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (j) {
+    if (j && j.tag_name) document.getElementById("ver").textContent =
+      "Compago Creator " + j.tag_name.replace(/^v/, "").replace(/-beta$/, "");
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
